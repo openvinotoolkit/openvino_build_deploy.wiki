@@ -2,13 +2,13 @@ Learn how to use the Performance Monitor to measure power consumption and additi
 
 # Installation of Performance Monitor in Windows 
 1. Download and unpack
-https://ci.appveyor.com/api/buildjobs/ya2o02uo3hpt8hil/artifacts/pcm-all.zip 
+https://ci.appveyor.com/api/buildjobs/nmtp0mvy288e04jn/artifacts/pcm-all.zip from https://ci.appveyor.com/project/opcm/pcm
 2. Download the free RealTemp utility package from http://www.techpowerup.com/realtemp/ or any other free utility that uses the open-source WinRing0 driver 
-3. Copy WinRing0.dll, WinRing0.sys, WinRing0x64.dll, WinRing0x64.sys files from there into the PCM.exe binary location, into the PCM-Service.exe location and into c:\windows\system32
+3. Copy `WinRing0.dll`, `WinRing0.sys`, `WinRing0x64.dll`, `WinRing0x64.sys` files from there into the PCM.exe binary location, into the PCM-Service.exe location and into `c:\windows\system32`
 4. Run the PCM.exe tool from command line (admin)
-5. Execute '"PCM-Service.exe" -Install' from this directory (admin)
-6. Execute 'net start pcmservice' (admin)
-7. Start Performance Monitor in Windows (Note: Need to find “Performance Monitor” in your own language if your OS is not in English )
+5. Execute `"PCM-Service.exe" -Install` from this directory (admin)
+6. Execute `net start pcmservice` (admin)
+7. Start Performance Monitor in Windows (Note: Need to find "Performance Monitor" in your own language if your OS is not in English )
 
 ![image](https://github.com/user-attachments/assets/9538d43c-d313-4e77-bc72-b8aaf68b9b01)
 
