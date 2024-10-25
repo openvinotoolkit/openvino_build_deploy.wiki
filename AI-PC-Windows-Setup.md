@@ -19,7 +19,7 @@ https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe
 We recommend "Clean Install" of the WHQL Certified GPU driver to ensure the underlying libraries are correctly installed. 
 https://www.intel.com/content/www/us/en/download/785597/834050/intel-arc-iris-xe-graphics-windows.html
 
-Additionally, for AI PC users, please install the latest NPU driver to avoid any potential issues in compiling NPU kernels.
+Additionally, for AI PC users, please install the latest NPU driver (or last known working Intel® NPU Driver - Windows* 32.0.100.3053) to avoid any potential issues in compiling NPU kernels.
 https://www.intel.com/content/www/us/en/download/794734/intel-npu-driver-windows.html
 
 ## 3. Install C++ Redistributable, FFMPEG(Optional)
