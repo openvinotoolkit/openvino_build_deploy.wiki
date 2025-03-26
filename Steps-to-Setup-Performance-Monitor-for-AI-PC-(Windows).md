@@ -1,8 +1,7 @@
 Learn how to use the Performance Monitor to measure power consumption and additional performance statistics on your AI PC (Windows OS) in this guide.
 
 # Installation of Performance Monitor in Windows 
-1. Download and unpack
-https://ci.appveyor.com/api/buildjobs/nmtp0mvy288e04jn/artifacts/pcm-all.zip from https://ci.appveyor.com/project/opcm/pcm
+1. Download and unpack pcm-all.zip from https://ci.appveyor.com/project/opcm/pcm (click on Image: Visual Studio 2019, then Artifacts and pcm-all.zip)
 2. Download the free RealTemp utility package from http://www.techpowerup.com/realtemp/ or any other free utility that uses the open-source WinRing0 driver 
 3. Copy `WinRing0.dll`, `WinRing0.sys`, `WinRing0x64.dll`, `WinRing0x64.sys` files from there into the PCM.exe binary location, into the PCM-Service.exe location and into `c:\windows\system32`
 4. Run the PCM.exe tool from command line (admin)
