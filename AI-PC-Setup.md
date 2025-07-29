@@ -69,7 +69,7 @@ Skip Steps 1 and 2 if you already installed Python3 and Git on Windows.
 ### 1.1 Install Python
 > **NOTE:** ⚠️The version of Python that is available in the Microsoft Store is not recommended.⚠️ It may require installation of additional packages to work well with OpenVINO and the notebooks.
 
-* Download a Python installer from python.org. Choose Python 3.9, 3.10 or 3.11 and make sure to pick a 64-bit version. For example, this 3.10.11 installer: 
+* Download a Python installer from python.org. Choose Python from 3.10 to 3.13 and make sure to pick a 64-bit version. For example, this 3.10.11 installer: 
 https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe
 * Double-click on the installer to run it, and follow the steps in the installer. **Check the box to add Python to your PATH**, and to install `py`. At the end of the installer, there is an option to disable the PATH length limit. It is recommended to click this.
 
@@ -83,7 +83,7 @@ https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe
 We recommend "Clean Install" of the WHQL Certified GPU driver to ensure the underlying libraries are correctly installed. 
 https://www.intel.com/content/www/us/en/download/785597/834050/intel-arc-iris-xe-graphics-windows.html
 
-Additionally, for AI PC users, please install the latest NPU driver (or last known working Intel® NPU Driver - Windows* 32.0.100.3053) to avoid any potential issues in compiling NPU kernels.
+Additionally, for AI PC users, please install the latest NPU driver to avoid any potential issues in compiling NPU kernels.
 https://www.intel.com/content/www/us/en/download/794734/intel-npu-driver-windows.html
 
 ## 3. Install C++ Redistributable, FFMPEG(Optional)
