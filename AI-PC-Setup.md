@@ -1,3 +1,65 @@
+# Linux
+
+## 1. Install Python and Git
+
+For Ubuntu (Debian-based) systems, it will be:
+```bash
+sudo apt install git python3-venv python3-dev
+```
+
+## 2. Install Drivers for GPU, and NPU (AI PC)
+
+### GPU (integrated and discrete)
+
+Add the repository from Intel Kobuk team:
+
+```bash
+sudo apt update
+sudo apt install -y software-properties-common
+
+sudo add-apt-repository -y ppa:kobuk-team/intel-graphics
+```
+
+Install packages required for AI inference:
+
+```bash
+sudo apt install -y \
+ libze-intel-gpu1 libze1 intel-metrics-discovery intel-opencl-icd clinfo \
+ intel-gsc intel-media-va-driver-non-free libmfx-gen1 libvpl2 libvpl-tools \
+ libva-glx2 va-driver-all vainfo libze-dev intel-ocloc
+```
+
+### NPU
+
+oneTBB is a dependency for intel-driver-compiler-npu so it must be installed first.
+
+```bash
+sudo apt install libtbb12
+```
+
+Download and install NPU drivers and all related packages:
+
+```bash
+wget https://github.com/intel/linux-npu-driver/releases/download/v1.19.0/intel-driver-compiler-npu_1.19.0.20250707-16111289554_ubuntu24.04_amd64.deb
+wget https://github.com/intel/linux-npu-driver/releases/download/v1.19.0/intel-fw-npu_1.19.0.20250707-16111289554_ubuntu24.04_amd64.deb
+wget https://github.com/intel/linux-npu-driver/releases/download/v1.19.0/intel-level-zero-npu_1.19.0.20250707-16111289554_ubuntu24.04_amd64.deb
+
+sudo dpkg -i *.deb
+```
+
+Assign the right group and permissions to our accelerator (NPU), and add our user to the render group:
+
+```bash
+sudo bash -c "echo 'SUBSYSTEM==\"accel\", KERNEL==\"accel*\", GROUP=\"render\", MODE=\"0660\"' > /etc/udev/rules.d/10-intel-vpu.rules"
+sudo usermod -a -G render $USER
+```
+
+Reboot (optional):
+
+```bash
+sudo reboot
+```
+
 # Windows 
 
 Skip Steps 1 and 2 if you already installed Python3 and Git on Windows.
@@ -32,16 +94,3 @@ https://www.intel.com/content/www/us/en/download/794734/intel-npu-driver-windows
 FFMPEG
 * Download FFMPEG binary from here (https://ffmpeg.org/download.html)
 * Set FFMPEG's path (e.g., C:\ffmpeg\bin) to the PATH environmental variable on Windows. 
-
-
-## Troubleshooting
-* Notebooks may have conflicting requirements (i.e., dependencies and versioning issues), and the best way to avoid such is to create a customer kernel for notebooks that have complex requirements. You can find how to create custom kernels for jupyter [here](https://doc.cocalc.com/howto/custom-jupyter-kernel.html). 
-
-* If you have fbgemm.dll issue with optimum-cli, you can follow this thread on the potential fixes. [Failed to import pytorch fbgemm.dll or one of its dependencies is missing](https://discuss.pytorch.org/t/failed-to-import-pytorch-fbgemm-dll-or-one-of-its-dependencies-is-missing/201969)
-* If you have installed multiple versions of Python, use `py -3.10` when creating your virtual environment to specify a supported version (in this case 3.10).
-
-* If you use Anaconda, you may need to add OpenVINO to your Windows PATH. See the [wiki/Conda](https://github.com/openvinotoolkit/openvino_notebooks/wiki/Conda) page.
-
-* If you see an error about needing to install C++, please either install [Microsoft Visual C++ Redistributable](https://visualstudio.microsoft.com/downloads/#microsoft-visual-c-redistributable-for-visual-studio-2019) or use Python 3.7, which does not have this requirement.
-
-* If you run into any dependencies issues or errors, we recommend reinstalling the entire virtual environment (i.e., delete the openvino_env folder and create a new one). Since packages are cached, it should not take very long to reset everything.  
